@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Situs Promosi YouTube - Daftar Member</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white flex items-center justify-center h-screen">
+    <div class="bg-gray-800 p-8 rounded-xl shadow-lg w-96">
+        <h2 class="text-2xl font-bold mb-6 text-center text-red-500">Formulir Member</h2>
+        <form id="registerForm" onsubmit="registerMember(event)">
+            <div class="mb-4">
+                <label class="block mb-2 text-sm">Nama Lengkap</label>
+                <input type="text" id="name" class="w-full p-2 rounded bg-gray-700 border border-gray-600 focus:outline-none" required>
+            </div>
+            <div class="mb-4">
+                <label class="block mb-2 text-sm">Username</label>
+                <input type="text" id="username" class="w-full p-2 rounded bg-gray-700 border border-gray-600 focus:outline-none" required>
+            </div>
+            <div class="mb-6">
+                <label class="block mb-2 text-sm">No Rekening Seabank</label>
+                <input type="text" id="seabank" class="w-full p-2 rounded bg-gray-700 border border-gray-600 focus:outline-none" required>
+            </div>
+            <button type="submit" class="w-full bg-red-600 hover:bg-red-700 p-2 rounded font-bold transition">Daftar Sekarang</button>
+        </form>
+    </div>
+
+    <script>
+        function registerMember(e) {
+            e.preventDefault();
+            const user = {
+                name: document.getElementById('name').value,
+                username: document.getElementById('username').value,
+                seabank: document.getElementById('seabank').value,
+                coin: 0, // Saldo awal 0
+                role: 'member'
+            };
+            localStorage.setItem('currentUser', JSON.stringify(user));
+            alert('Pendaftaran Berhasil!');
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+</body>
+</html>
