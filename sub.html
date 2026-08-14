@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Video Subscribe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen p-6">
+    <div class="max-w-2xl mx-auto">
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-2xl font-bold text-yellow-400">Global Video Subscribe</h1>
+            <a href="dashboard.html" class="bg-gray-700 px-4 py-2 rounded text-sm">Kembali ke Dashboard</a>
+        </div>
+        <p class="text-gray-400 mb-6 text-sm">Subscribe video di bawah ini, tonton sebentar, lalu klik tombol "Klaim Rp 500" untuk menambah saldo koin Anda.</p>
+
+        <div id="promoList" class="space-y-4">
+            <!-- Daftar Video akan muncul disini secara otomatis -->
+        </div>
+    </div>
+
+    <script>
+        function loadPromos() {
+            const promoList = document.getElementById('promoList');
+            const promos = JSON.parse(localStorage.getItem('globalPromos')) || [];
+            
+            if(promos.length === 0) {
+                promoList.innerHTML = `<p class="text-gray-500 text-center">Belum ada video promosi saat ini.</p>`;
+                return;
+            }
+
+            promoList.innerHTML = '';
+            promos.forEach((promo, index) => {
+                promoList.innerHTML += `
+                    <div class="bg-gray-800 p-4 rounded-xl shadow flex justify-between items-center">
+                        <div>
+                            <p class="font-bold text-sm">Upload oleh: ${promo.name}</p>
+                            <a href="${promo.link}" target="_blank" class="text-blue-400 text-sm underline break-all">${promo.link}</a>
+                        </div>
+                        <button onclick="claimCoin(${index})" class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded text-sm font-bold whitespace-nowrap">Subscribe & Klaim Rp 500</button>
+                    </div>
+                `;
+            });
+        }
+
+        function claimCoin(index) {
+            let user = JSON.parse(localStorage.getItem('currentUser'));
+            if(!user) {
+                alert('Silakan login terlebih dahulu!');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Tambah koin 500 perak
+            user.coin += 500;
+            localStorage.setItem('currentUser', JSON.stringify(user));
+            alert('Selamat! Anda mendapatkan Rp 500 dari subscribe video.');
+            location.reload();
+        }
+
+        loadPromos();
+    </script>
+</body>
+</html>
